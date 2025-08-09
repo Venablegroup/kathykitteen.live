@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kathy Kitteen — Your AI Companion</title>
+  <meta name="description" content="Kathy — a friendly AI companion for stories, chats, and creative prompts. Subscribe from $5/month. Message @kathykitteen on Telegram." />
+  <style>
+    /* Simple responsive CSS — lightweight and easily customizable */
+    :root{
+      --accent:#ff6b9f;
+      --muted:#6b7280;
+      --bg:#f7f7fb;
+      --card:#ffffff;
+      --maxw:1100px;
+      --radius:12px;
+      --shadow: 0 6px 24px rgba(18,18,27,0.06);
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#111827;line-height:1.45}
+    .wrap{max-width:var(--maxw);margin:32px auto;padding:0 20px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,#ff8fb1,#ff6b9f);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px}
+    nav a{margin-left:18px;color:var(--muted);text-decoration:none;font-weight:600}
+    .hero{display:flex;gap:32px;align-items:center;padding:36px 0}
+    .hero-left{flex:1}
+    h1{font-size:38px;margin:0 0 12px}
+    p.lead{color:var(--muted);margin:0 0 18px;font-size:16px}
+    .cta{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--accent);color:white;padding:12px 18px;border-radius:10px;border:0;font-weight:700;cursor:pointer;text-decoration:none}
+    .btn.secondary{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+    .hero-right{width:380px;background:var(--card);padding:18px;border-radius:16px;box-shadow:var(--shadow)}
+    .feature-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+    .price-grid{display:flex;gap:16px;flex-wrap:wrap}
+    .price-card{flex:1;min-width:220px;padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff,#fff);box-shadow:var(--shadow)}
+    .price-card h3{margin:0 0 8px}
+    .price{font-size:22px;color:var(--accent);font-weight:800;margin:6px 0}
+    .small{font-size:13px;color:var(--muted)}
+    footer{margin-top:40px;padding:28px 0;color:var(--muted);font-size:14px}
+    .faq{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+    .chat-btn{position:fixed;right:18px;bottom:18px;background:var(--accent);color:white;padding:14px;border-radius:999px;box-shadow:0 10px 30px rgba(255,107,159,0.18);border:0;cursor:pointer;font-weight:700}
+    @media(max-width:900px){
+      h1{font-size:28px}
+      .hero{flex-direction:column}
+      .hero-right{width:100%}
+      .faq{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <div class="mark">KK</div>
+        <div>
+          <div style="font-weight:800">Kathy Kitteen</div>
+          <div style="font-size:12px;color:var(--muted)">Your AI Companion</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#how">How it works</a>
+        <a href="#plans">Plans</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn" href="checkout.html">Join now</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <h1>Meet Kathy — Your AI Companion for brighter days</h1>
+          <p class="lead">Daily micro‑stories, friendly chats, and creative prompts — all in a safe, non‑sexual space. Subscribe from $5/month and get an instant welcome message on Telegram: <strong>@kathykitteen</strong>.</p>
+
+          <div class="cta">
+            <a class="btn" href="checkout.html">Start for $5 / month</a>
+            <a class="btn secondary" href="#how">How it works</a>
+          </div>
+
+          <div class="feature-list" style="margin-top:22px">
+            <div class="card">
+              <strong>Daily micro‑stories</strong>
+              <div class="small">Short, shareable stories & audio snippets delivered to members every day.</div>
+            </div>
+            <div class="card">
+              <strong>Private 1:1 sessions</strong>
+              <div class="small">Book a focused 30–45 minute conversation for creative collaboration or coaching (non‑sexual).</div>
+            </div>
+            <div class="card">
+              <strong>Telegram community</strong>
+              <div class="small">Join the members‑only channel for quick interactions and exclusive content.</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-right">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+            <div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#ff8fb1,#ff6b9f);display:flex;align-items:center;justify-content:center;color:white;font-weight:700">KK</div>
+            <div>
+              <div style="font-weight:700">Kathy Kitteen</div>
+              <div class="small">Friendly. Curious. Creative.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:8px">
+            <div style="font-weight:700;margin-bottom:8px">Popular plans</div>
+            <div class="price-grid">
+              <div class="price-card">
+                <h3>Starter</h3>
+                <div class="price">$5</div>
+                <div class="small">Daily micro‑story • Telegram community</div>
+              </div>
+              <div class="price-card">
+                <h3>Premium</h3>
+                <div class="price">$20</div>
+                <div class="small">Audio stories • AMAs • Priority booking</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px">
+            <a class="btn" href="checkout.html">Choose your plan</a>
+            <div style="margin-top:10px;font-size:13px;color:var(--muted)">Pay with PayPal or Bitcoin. Private sessions available.</div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="how" style="margin-top:28px">
+        <div class="card">
+          <h2 style="margin-top:0">How it works</h2>
+          <ol style="padding-left:18px;margin:0;color:var(--muted)">
+            <li><strong>Subscribe</strong> — pick Starter ($5) or Premium ($20).</li>
+            <li><strong>Connect</strong> — message @kathykitteen on Telegram or use the live chat widget to get a welcome note.</li>
+            <li><strong>Enjoy</strong> — daily content, priority booking, and member events.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="plans" style="margin-top:18px">
+        <div class="card">
+          <h2 style="margin-top:0">Plans & Pricing</h2>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+            <div style="flex:1;min-width:240px" class="card">
+              <h3>Starter — $5 / month</h3>
+              <ul style="margin:8px 0 0 18px;color:var(--muted)">
+                <li>Daily micro‑story or prompt</li>
+                <li>Member‑only posts</li>
+                <li>Weekly mood check‑in</li>
+                <li>Telegram community access</li>
+              </ul>
+            </div>
+            <div style="flex:1;min-width:240px" class="card">
+              <h3>Premium — $20 / month</h3>
+              <ul style="margin:8px 0 0 18px;color:var(--muted)">
+                <li>All Starter perks</li>
+                <li>Twice‑weekly audio messages</li>
+                <li>Monthly live AMA</li>
+                <li>Priority booking for private chats</li>
+              </ul>
+            </div>
+            <div style="flex:1;min-width:240px" class="card">
+              <h3>Private 1:1 Session — $200</h3>
+              <ul style="margin:8px 0 0 18px;color:var(--muted)">
+                <li>30–45 minute scheduled conversation (non‑sexual)</li>
+                <li>Priority scheduling & follow‑up summary</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" style="margin-top:18px">
+        <div class="card">
+          <h2 style="margin-top:0">FAQ</h2>
+          <div class="faq">
+            <div>
+              <strong>Is Kathy sexual?</strong>
+              <p class="small">No. Kathy is a non‑sexual companion offering creative conversation and coaching. Sexual content is strictly prohibited.</p>
+            </div>
+            <div>
+              <strong>How do I pay?</strong>
+              <p class="small">We accept PayPal and Bitcoin. Private sessions require full payment at booking.</p>
+            </div>
+            <div>
+              <strong>How do private sessions work?</strong>
+              <p class="small">After booking, you’ll choose a time slot. Sessions are conducted via the site chat or Telegram voice call, recorded with consent.</p>
+            </div>
+            <div>
+              <strong>Refunds?</strong>
+              <p class="small">See our Refund Policy. Private session refunds are handled case-by-case; cancellations >48h receive a full refund.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>© <strong>Kathy Kitteen</strong> — kathykitteen.live</div>
+        <div style="color:var(--muted)">Contact: support@kathykitteen.live • Telegram: <strong>@kathykitteen</strong></div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Live chat button -->
+  <button class="chat-btn" onclick="openChat()">Chat Now</button>
+
+  <script>
+    function openChat(){
+      // Placeholder: open your live chat widget or link to chat page.
+      // Replace with actual chat widget open call or direct link to Telegram:
+      window.location.href = "https://t.me/kathykitteen";
+    }
+
+    // Embed your chosen live chat script below (Intercom, Tawk.to, Chatwoot, etc.)
+    // Example placeholder comment:
+    /*
+      <!-- Chatwoot widget -->
+      <script>
+        (function(d,t){var BASE_URL="https://app.chatwoot.com"; /* replace with your chat URL */
+        // chatwoot script...
+      </script>
+    */
+  </script>
+</body>
+</html>

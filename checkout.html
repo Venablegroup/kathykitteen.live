@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout — Kathy Kitteen</title>
+  <style>
+    :root{
+      --accent:#ff6b9f;
+      --muted:#6b7280;
+      --bg:#f7f7fb;
+      --card:#ffffff;
+      --maxw:900px;
+      --radius:12px;
+      --shadow: 0 6px 24px rgba(18,18,27,0.06);
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#111827}
+    .wrap{max-width:var(--maxw);margin:28px auto;padding:0 18px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+    .card{background:var(--card);padding:20px;border-radius:12px;box-shadow:var(--shadow)}
+    h1{margin:0 0 6px}
+    label{display:block;margin-top:12px;font-weight:600}
+    input[type=text], input[type=email], select, textarea{width:100%;padding:10px;border:1px solid #e6e7ee;border-radius:8px;margin-top:6px}
+    .plans{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+    .plan{flex:1;min-width:160px;padding:12px;border-radius:10px;border:2px solid transparent;cursor:pointer}
+    .plan.selected{border-color:var(--accent);box-shadow:0 8px 30px rgba(255,107,159,0.08)}
+    .plan h3{margin:0}
+    .row{display:flex;gap:12px}
+    .row > div{flex:1}
+    .actions{display:flex;gap:12px;align-items:center;margin-top:18px}
+    .btn{background:var(--accent);color:white;padding:12px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .small{font-size:13px;color:var(--muted)}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+    @media(max-width:700px){.row{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div style="font-weight:800">Kathy Kitteen</div>
+      <div class="small">Secure checkout — PayPal & Bitcoin supported</div>
+    </header>
+
+    <main>
+      <div class="card">
+        <h1>Choose your plan</h1>
+        <p class="small">All sessions and subscriptions are non‑sexual. By purchasing you agree to our Acceptable Use Policy.</p>
+
+        <div class="plans" id="plans">
+          <div class="plan selected" data-plan="starter" onclick="selectPlan(this)">
+            <h3>Starter</h3>
+            <div style="font-weight:800">$5 / month</div>
+            <div class="small">Daily micro‑stories • Telegram access</div>
+          </div>
+          <div class="plan" data-plan="premium" onclick="selectPlan(this)">
+            <h3>Premium</h3>
+            <div style="font-weight:800">$20 / month</div>
+            <div class="small">Audio messages • AMAs • Priority booking</div>
+          </div>
+          <div class="plan" data-plan="private" onclick="selectPlan(this)">
+            <h3>Private 1:1 Session</h3>
+            <div style="font-weight:800">$200 • One‑time</div>
+            <div class="small">30–45 minute scheduled conversation (non‑sexual)</div>
+          </div>
+        </div>
+
+        <form id="checkoutForm" onsubmit="return handleCheckout(event)">
+          <label for="email">Email</label>
+          <input id="email" type="email" required placeholder="you@example.com" />
+
+          <label for="telegram">Telegram username</label>
+          <input id="telegram" type="text" placeholder="@yourhandle" />
+
+          <label for="notes">Optional note (what you'd like to talk about)</label>
+          <<textarea id="notes" rows="3" placeholder="e.g., creative collaboration, life coaching, story ideas"></textarea>
+
+          <div style="margin-top:12px">
+            <label><input type="checkbox" id="ageCheck" required /> I confirm I am 18 years or older.</label>
+          </div>
+
+          <div style="margin-top:8px">
+            <label><input type="checkbox" id="aucCheck" required /> I agree to the Acceptable Use Policy (no sexual content or solicitation).</label>
+          </div>
+
+          <div class="row" style="margin-top:12px">
+            <div>
+              <label>Payment method</label>
+              <select id="paymentMethod">
+                <option value="paypal">PayPal (recommended for subscriptions)</option>
+                <option value="bitcoin">Bitcoin (Coinbase Commerce)</option>
+              </select>
+            </div>
+            <div>
+              <label>Coupon code (optional)</label>
+              <input id="coupon" type="text" placeholder="ENTER CODE" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn" id="payButton">Continue to payment</button>
+            <div class="small">You will be redirected to complete payment. Receipts and Telegram welcome sent after confirmation.</div>
+          </div>
+        </form>
+
+        <div id="paymentPlaceholders" style="margin-top:14px">
+          <!-- Placeholder area where PayPal / Coinbase buttons will be injected via JS -->
+        </div>
+
+        <div style="margin-top:12px" class="small">
+          By purchasing you agree to our <a href="#" onclick="openPolicy('tos')">Terms of Service</a> and <a href="#" onclick="openPolicy('refund')">Refund Policy</a>.
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="card">
+        <h3 style="margin-top:0">Need help?</h3>
+        <div class="small">Contact support@kathykitteen.live or message @kathykitteen on Telegram for booking help.</div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="small">© Kathy Kitteen • kathykitteen.live</div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple plan selection and checkout placeholder logic.
+    let selectedPlan = 'starter';
+    function selectPlan(el){
+      document.querySelectorAll('.plan').forEach(p=>p.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedPlan = el.getAttribute('data-plan');
+      // Update pay button text based on plan
+      const payBtn = document.getElementById('payButton');
+      if(selectedPlan === 'starter') payBtn.textContent = 'Pay $5 / month with payment provider';
+      else if(selectedPlan === 'premium') payBtn.textContent = 'Pay $20 / month with payment provider';
+      else payBtn.textContent = 'Pay $200 for private session';
+    }
+
+    function handleCheckout(e){
+      e.preventDefault();
+      // Basic form validation
+      const email = document.getElementById('email').value.trim();
+      const ageOk = document.getElementById('ageCheck').checked;
+      const aucOk = document.getElementById('aucCheck').checked;
+      const telegram = document.getElementById('telegram').value.trim();
+      const paymentMethod = document.getElementById('paymentMethod').value;
+
+      if(!email || !ageOk || !aucOk){
+        alert('Please complete all required fields and confirm age/acceptable use.');
+        return false;
+      }
+
+      // Create a client-side invoice object (placeholder) and then route to payment provider.
+      const invoice = {
+        plan: selectedPlan,
+        email: email,
+        telegram: telegram,
+        notes: document.getElementById('notes').value.trim(),
+        coupon: document.getElementById('coupon').value.trim(),
+        amount: selectedPlan === 'starter' ? 5 : (selectedPlan === 'premium' ? 20 : 200),
+        currency: 'USD',
+      };
+
+      // Store invoice locally (for demo) — in production, POST to your server to create an order and generate real payment session
+      localStorage.setItem('kathy_invoice', JSON.stringify(invoice));
+
+      // Route to payment provider flow (placeholders below)
+      if(paymentMethod === 'paypal'){
+        // TODO: Initialize PayPal Checkout or PayPal Subscriptions here.
+        // Redirect to your server endpoint that creates a PayPal order/session.
+        window.location.href = '/create-paypal-session?invoice=' + encodeURIComponent(JSON.stringify(invoice));
+      } else {
+        // TODO: Initialize Coinbase Commerce checkout session here.
+        window.location.href = '/create-coinbase-session?invoice=' + encodeURIComponent(JSON.stringify(invoice));
+      }
+
+      return false;
+    }
+
+    function openPolicy(which){
+      // Minimal modal behavior: open a new window or modal with policy content.
+      if(which === 'tos'){
+        window.open('/tos.html','_blank');
+      } else {
+        window.open('/refund.html','_blank');
+      }
+    }
+
+    // Notes for implementer (replace with actual SDKs and server endpoints):
+    /*
+      PayPal integration:
+        - Use PayPal Subscriptions for recurring plans: https://developer.paypal.com/docs/subscriptions/
+        - Server endpoint (/create-paypal-session) should create subscription or order and return approval URL.
+        - Implement webhook listener to confirm payment and activate subscription.
+
+      Coinbase Commerce:
+        - Use Coinbase Commerce create charge API: https://commerce.coinbase.com/docs/api/
+        - For one-time payments (private sessions) create a charge and redirect user to hosted checkout.
+        - Implement webhook to confirm payment and mark invoice paid.
+
+      Post-payment:
+        - On successful payment, your server should:
+          1) Create a member record (email, telegram handle, plan, start/end dates)
+          2) Send welcome email
+          3) Send Telegram welcome via Bot API (store telegram username at checkout)
+          4) If private session, create a booking entry and allow scheduler selection.
+
+      Webhook security:
+        - Verify signatures from PayPal and Coinbase before marking payments as complete.
+    */
+  </script>
+</body>
+</html>
